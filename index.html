@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Air Canvas — Draw in the Air</title>
+  <meta name="description" content="Touchless neon drawing with hand gestures. One finger draws, open palm erases, fist pauses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--pink" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo__icon" aria-hidden="true">✦</span>
+      <span class="logo__text">Neon Air <strong>Canvas</strong></span>
+    </div>
+    <nav class="header__nav">
+      <a href="#how-it-works">How it works</a>
+      <a href="#studio" class="btn btn--ghost">Launch Studio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__content">
+        <p class="hero__tag">AI · Computer Vision · HCI</p>
+        <h1 class="hero__title">
+          Paint the air with
+          <span class="gradient-text">neon light</span>
+        </h1>
+        <p class="hero__desc">
+          A touchless drawing studio powered by MediaPipe hand tracking.
+          Point one finger to draw, open your palm to erase, make a fist to pause —
+          no mouse, no keyboard.
+        </p>
+        <div class="hero__actions">
+          <a href="#studio" class="btn btn--primary" id="start-btn">Start Drawing</a>
+          <button type="button" class="btn btn--outline" id="demo-gestures-btn">Gesture Guide</button>
+        </div>
+        <ul class="hero__stats">
+          <li><strong>21</strong> hand landmarks</li>
+          <li><strong>3</strong> gesture modes</li>
+          <li><strong>6</strong> neon colors</li>
+        </ul>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="orbit-ring orbit-ring--1"></div>
+        <div class="orbit-ring orbit-ring--2"></div>
+        <div class="hand-silhouette">
+          <span class="finger finger--index"></span>
+          <span class="finger finger--middle"></span>
+          <span class="finger finger--ring"></span>
+          <span class="finger finger--pinky"></span>
+          <span class="palm"></span>
+        </div>
+        <div class="neon-stroke-preview"></div>
+      </div>
+    </section>
+
+    <section class="gestures" id="how-it-works">
+      <h2 class="section-title">Gesture Controls</h2>
+      <p class="section-sub">Switch modes naturally — the HUD shows your active gesture in real time.</p>
+      <div class="gesture-cards">
+        <article class="gesture-card gesture-card--draw">
+          <div class="gesture-card__icon">☝</div>
+          <h3>Draw</h3>
+          <p>Index finger up, all others folded. Move your fingertip to trace glowing strokes.</p>
+        </article>
+        <article class="gesture-card gesture-card--erase">
+          <div class="gesture-card__icon">✋</div>
+          <h3>Erase</h3>
+          <p>Open palm — all fingers extended. Clears neon pixels near your hand.</p>
+        </article>
+        <article class="gesture-card gesture-card--pause">
+          <div class="gesture-card__icon">✊</div>
+          <h3>Pause</h3>
+          <p>Closed fist. Drawing stops until you change gesture — lift without marking.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="studio" id="studio">
+      <div class="studio__header">
+        <h2 class="section-title">Drawing Studio</h2>
+        <p class="section-sub">Allow camera access, then hold your hand in frame. Mirror view helps aim strokes.</p>
+      </div>
+
+      <div class="studio__layout">
+        <aside class="panel panel--controls">
+          <div class="panel__block">
+            <h3 class="panel__label">Brush Color</h3>
+            <div class="color-picker" role="radiogroup" aria-label="Brush color">
+              <button type="button" class="color-swatch color-swatch--cyan is-active" data-color="#00f5ff" data-name="Cyan" aria-checked="true" role="radio"></button>
+              <button type="button" class="color-swatch color-swatch--pink" data-color="#ff2d95" data-name="Pink" role="radio"></button>
+              <button type="button" class="color-swatch color-swatch--purple" data-color="#b84dff" data-name="Purple" role="radio"></button>
+              <button type="button" class="color-swatch color-swatch--green" data-color="#39ff14" data-name="Green" role="radio"></button>
+              <button type="button" class="color-swatch color-swatch--yellow" data-color="#ffe600" data-name="Yellow" role="radio"></button>
+              <button type="button" class="color-swatch color-swatch--white" data-color="#ffffff" data-name="White" role="radio"></button>
+            </div>
+          </div>
+
+          <div class="panel__block">
+            <h3 class="panel__label">Thickness</h3>
+            <div class="thickness-picker" role="radiogroup" aria-label="Brush thickness">
+              <button type="button" class="thickness-btn" data-thickness="thin" role="radio">Thin</button>
+              <button type="button" class="thickness-btn is-active" data-thickness="medium" aria-checked="true" role="radio">Medium</button>
+              <button type="button" class="thickness-btn" data-thickness="thick" role="radio">Thick</button>
+            </div>
+          </div>
+
+          <div class="panel__block panel__block--status">
+            <h3 class="panel__label">Mode</h3>
+            <div class="mode-badge" id="mode-badge" data-mode="idle">
+              <span class="mode-badge__dot"></span>
+              <span class="mode-badge__text" id="mode-text">Waiting for hand…</span>
+            </div>
+          </div>
+
+          <div class="panel__actions">
+            <button type="button" class="btn btn--outline btn--full" id="clear-canvas-btn">Clear Canvas</button>
+            <button type="button" class="btn btn--ghost btn--full" id="save-canvas-btn">Save PNG</button>
+          </div>
+
+          <p class="panel__hint">
+            <strong>Draw:</strong> index ↑ (green), middle/ring/pinky ↓ (red).<br />
+            <strong>Erase:</strong> hold open palm ~1 sec (all fingers ↑).<br />
+            <strong>Pause:</strong> tight fist ~1 sec. Draw mode stays locked until then.
+          </p>
+        </aside>
+
+        <div class="viewport">
+          <div class="viewport__frame">
+            <video id="webcam" class="viewport__video" playsinline autoplay muted aria-hidden="true"></video>
+            <canvas id="overlay" class="viewport__overlay"></canvas>
+            <canvas id="draw-canvas" class="viewport__draw"></canvas>
+            <div class="viewport__hud">
+              <span id="fps-counter">— FPS</span>
+              <span id="gesture-hud">—</span>
+            </div>
+            <div class="viewport__placeholder" id="camera-placeholder">
+              <div class="placeholder__icon">📷</div>
+              <p>Click below to enable your webcam</p>
+              <button type="button" class="btn btn--primary" id="enable-camera-btn">Enable Camera</button>
+            </div>
+          </div>
+          <p class="viewport__caption">Live mirror · Neon layer composited in real time</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Neon Air Canvas · MVP · MediaPipe Hands · Built for touchless HCI</p>
+  </footer>
+
+  <dialog class="modal" id="gesture-modal">
+    <div class="modal__content">
+      <button type="button" class="modal__close" id="close-modal" aria-label="Close">&times;</button>
+      <h2>Quick Gesture Reference</h2>
+      <ul class="modal__list">
+        <li><strong>Draw</strong> — Only index finger extended</li>
+        <li><strong>Erase</strong> — All fingers open (flat palm)</li>
+        <li><strong>Pause</strong> — Closed fist, all fingers down</li>
+      </ul>
+      <p>Use the color swatches and thickness buttons on the left panel anytime.</p>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
